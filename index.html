@@ -1,16 +1,26 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TikTok-Anmeldung</title>
-<style>body{font:16px system-ui,sans-serif;background:#0b0b0c;color:#e8e8ea;display:grid;place-items:center;min-height:100vh;margin:0}</style>
+<title>Clip Planner</title>
+<style>body{font:16px system-ui,sans-serif;background:#0b0b0c;color:#e8e8ea;max-width:640px;margin:40px auto;padding:0 16px}a{color:#a78bfa}</style>
+<script>
+  // TikTok erlaubt nur https als Ruecksprung; mit code/state reicht diese Seite die Anmeldung an das
+  // lokale Portal weiter. Ohne Parameter zeigt sie die Beschreibung der App.
+  if (new URLSearchParams(location.search).has("code") || location.search.includes("error")) {
+    location.replace("http://localhost:8100/social/tiktok/callback" + location.search);
+  }
+</script>
 </head>
 <body>
-<p>Weiterleitung zum Portal …</p>
-<script>
-  // TikTok erlaubt nur https als Ruecksprung; diese Seite reicht code und state an das lokale Portal weiter.
-  location.replace("http://localhost:8100/social/tiktok/callback" + location.search);
-</script>
+<h1>Clip Planner</h1>
+<p>A content planning tool for short-form video creators.</p>
+<ul>
+<li>Schedule your own original short videos.</li>
+<li>At the scheduled time, the video is sent as a draft to your TikTok inbox. You add the caption, choose who can see it and post it in the TikTok app.</li>
+<li>See your account and video statistics to learn how your posts perform.</li>
+</ul>
+<p><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></p>
 </body>
 </html>
